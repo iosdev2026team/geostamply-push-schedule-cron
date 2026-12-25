@@ -26,11 +26,8 @@ The log prints only the result and slot numbers, for example `{"result":"sent","
 
 ## Timing
 
-The workflow has no schedule of its own; it runs only when triggered. Each run counts as at least one
-GitHub Actions minute. A private repository on the Free plan gets 2,000 a month, shared by the whole
-organization, and a trigger every 5 minutes uses about 8,640. Trigger it only as often as the plan sends.
-
-To trigger it on time, add a cron-job.org job that calls the workflow's dispatch API:
+GitHub's schedule runs about every 5 minutes, but runs are often late by several minutes and sometimes
+skipped. For on-time sends, add a cron-job.org job every 5 minutes that calls the workflow's dispatch API:
 
 - URL: `https://api.github.com/repos/iosdev2026team/geostamply-push-schedule-cron/actions/workflows/push-schedule.yml/dispatches`
 - Method `POST`, body `{"ref":"main"}`
@@ -38,6 +35,9 @@ To trigger it on time, add a cron-job.org job that calls the workflow's dispatch
   `Accept: application/vnd.github+json`
 
 Each run only sends when a new slot has started, so extra runs are harmless.
+
+Keep this repository public: a run every 5 minutes is about 8,640 Actions minutes a month, free only for public
+repositories.
 
 ## Setup
 

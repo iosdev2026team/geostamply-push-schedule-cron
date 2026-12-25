@@ -1,7 +1,8 @@
 name: Scheduled push
 
 on:
-  # No schedule here: a run every 5 minutes is about 8,640 minutes a month, and a private repository on the Free plan gets 2,000.
+  schedule:
+    - cron: "*/5 * * * *" # every ~5 minutes (GitHub's minimum); runs can be late. cron-job.org can also trigger workflow_dispatch.
   workflow_dispatch: # "Run workflow" button; also what cron-job.org calls
 
 permissions:
