@@ -14,7 +14,7 @@ const [token, number] = process.argv.slice(2);
 // FCM tokens are long and contain ':'; a topic name can't, so this can never reach a topic.
 if (!token || token.length < 100 || !token.includes(":")) throw new Error("Pass the device's FCM registration token (from the app log: [FCM] token: ...)");
 
-const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT ?? "null");
+const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "null");
 if (!serviceAccount) throw new Error("FIREBASE_SERVICE_ACCOUNT is missing");
 const app = initializeApp({ credential: cert(serviceAccount) });
 

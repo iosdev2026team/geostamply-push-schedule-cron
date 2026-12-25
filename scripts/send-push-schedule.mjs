@@ -56,7 +56,7 @@ export function buildMessage(target, m, slot) {
 }
 
 async function main() {
-  const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT ?? "null");
+  const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "null");
   if (!serviceAccount) throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
   const app = initializeApp({ credential: cert(serviceAccount) });
   const db = getFirestore(app);
